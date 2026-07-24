@@ -49,7 +49,7 @@ namespace ApiDDD.Infraestructure.Data.Repositories
         {
             try
             {
-                return _sqlContext.Set<TEntity>().Skip(skip).Take(take).ToList();
+                return Queryable.Skip(_sqlContext.Set<TEntity>(), skip).Take(take).ToList();
             }
             catch (Exception ex)
             {
